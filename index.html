@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7efda">
+<title>Warsavic</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Zilla+Slab:wght@600;700&display=swap">
+<style>
+:root{
+  --cream:#f7efda; --paper:#fffaf0; --line:#ddcfb2; --ink:#2b1d1a; --soft:#6b5850; --hide:#43302b;
+  --in:#3f6134; --out:#9a3a24;
+  --slab:"Zilla Slab",Rockwell,"Roboto Slab",Georgia,serif; --sans:Cabin,"Trebuchet MS",Verdana,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 18px/1.5 var(--sans)}
+h1,h2,h3{font-family:var(--slab);line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #c08a3e;outline-offset:2px}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--cream);border-radius:6px;padding:12px 20px;font-weight:600;min-height:50px}
+.btn:hover{background:var(--hide)}
+.btn.line{background:transparent;color:var(--ink)}
+.btn.line:hover{background:#efe3c6}
+.btn[disabled]{opacity:.6;cursor:wait}
+.link{border:0;background:none;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+label{display:block;font-weight:600}
+input,select,textarea{display:block;width:100%;margin-top:6px;padding:12px;min-height:50px;background:#fff;color:var(--ink);border:1.5px solid #a18f7a;border-radius:6px;font-weight:400}
+textarea{min-height:76px;resize:vertical}
+.err{color:var(--out);font-weight:600}
+.err:empty{display:none}
+
+/* landing */
+#door{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1.15fr 1fr}
+.sign{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center}
+.sign img{width:min(100%,680px);height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.sign p{font-size:21px;max-width:26em;text-wrap:balance;color:var(--hide)}
+.gate{background:var(--ink);color:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:40px clamp(20px,6vw,88px)}
+.gate>div{width:100%;max-width:440px}
+.gate h2{font-size:34px;margin-bottom:20px}
+.names{display:grid;gap:10px}
+.names button{display:flex;justify-content:space-between;align-items:center;text-align:left;background:transparent;border:1.5px solid #8d776c;border-radius:6px;padding:14px 18px;min-height:60px;font:600 23px var(--slab)}
+.names button:hover{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.names button::after{content:"→";font-family:var(--sans)}
+.gate form{display:grid;gap:18px}
+.gate .btn{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+.gate .btn:hover{background:#fff}
+.gate .err{color:#ffb9a3}
+.gate .help{color:#dccbb5}
+.row{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center}
+@media(max-width:820px){
+  #door{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+  .sign{padding:8px 16px 24px}.sign img{width:min(100%,420px)}.sign p{font-size:18px}
+  .gate{justify-content:flex-start;padding:28px 20px 40px}.gate>div{margin:0 auto}.gate h2{font-size:28px}
+}
+
+/* the book */
+.top{border-bottom:3px double var(--ink)}
+.top>div,main{max-width:1040px;margin:0 auto;padding:0 20px}
+.top>div{display:flex;align-items:center;gap:12px;min-height:76px}
+.top img{height:50px;width:auto}
+.top b{font:700 25px var(--slab);letter-spacing:.06em;margin-right:auto}
+.top .link{padding:10px 6px;white-space:nowrap}
+main{padding-top:30px;padding-bottom:80px}
+main h1{font-size:34px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:14px}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-bottom:28px;border-bottom:1.5px solid var(--line)}
+.tabs button{border:0;background:none;padding:12px 14px;min-height:48px;font-weight:600;color:var(--soft);white-space:nowrap;border-bottom:4px solid transparent}
+.tabs button[aria-current]{color:var(--ink);border-color:var(--ink)}
+.tabs button:focus-visible{outline-offset:-3px}
+.adds{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:22px 0 30px}
+.adds .btn{min-height:64px;padding:10px 14px;font:700 20px/1.2 var(--slab)}
+.tight{margin-bottom:26px}.tight .adds{margin:12px 0 0}
+.btn.small{padding:8px 14px;min-height:44px;font-size:16px;margin:6px 0 0 auto}
+.tag{display:inline-block;margin-top:4px;padding:1px 8px;border:1.5px solid var(--out);border-radius:4px;color:var(--out);font-size:15px;font-weight:600}
+.kilos{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:8px}
+fieldset{border:0;margin:0;padding:0;min-width:0}legend{padding:0;font-weight:600}.kilos label{font-weight:400;font-size:16px}
+.half{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:36px}
+.half td:first-child{white-space:normal}.tot td{font-weight:700;border-top:2px solid var(--ink);border-bottom:0}
+.codebox{margin-top:20px;padding:18px;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper)}
+.sums{display:flex;flex-wrap:wrap;border:1.5px solid var(--ink);border-radius:6px;background:var(--paper);margin:14px 0 34px}
+.sums div{flex:1 1 180px;padding:14px 18px;box-shadow:-1px -1px 0 var(--line)}
+.sums{overflow:hidden}
+.sums dt{color:var(--soft);font-size:16px}
+.sums dd{margin:0;font:700 27px/1.25 var(--slab);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.sums small{display:block;font:400 15px var(--sans);color:var(--soft)}
+.in{color:var(--in)}.out{color:var(--out)}
+dl{margin:0}
+.month{display:flex;justify-content:space-between;font:700 20px var(--slab);margin:26px 0 4px;padding-bottom:6px;border-bottom:1.5px solid var(--ink)}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:62px 1fr auto;gap:4px 14px;padding:13px 0;border-bottom:1px solid var(--line);align-items:start}
+.list .d{color:var(--soft);white-space:nowrap}
+.list .w{font-weight:600;overflow-wrap:anywhere}
+.list .m{display:block;font-weight:400;font-size:16px;color:var(--soft)}
+.list .a{text-align:right;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.list .a button{display:block;margin-left:auto}
+.list .a .link{padding:6px 0;min-height:40px;font-weight:400;font-size:16px}
+.empty{padding:26px 0;color:var(--soft)}
+.pick{width:auto;margin:0;min-width:170px}
+section{margin-bottom:44px}
+section>h2{font-size:25px}
+.note{color:var(--soft);font-size:16px;margin-top:6px;max-width:62ch}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px 10px 0;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:top}
+th{color:var(--soft);font-weight:600;font-size:16px}
+.n{text-align:right}.n+td:not(.n),.n+th:not(.n){padding-left:20px}
+.bars{margin-top:12px;display:grid;gap:12px}
+.bars div{display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.bars i{grid-column:1/-1;height:10px;background:var(--hide);border-radius:0 4px 4px 0;min-width:2px}
+.code{font:700 28px var(--slab);letter-spacing:.12em;user-select:all}
+.people li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.people{list-style:none;margin:12px 0 0;padding:0}
+dialog{width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:2px solid var(--ink);border-radius:8px;background:var(--cream);color:var(--ink);padding:24px}
+dialog::backdrop{background:rgb(43 29 26/.6)}
+dialog h2{font-size:28px;margin-bottom:16px}
+dialog form{display:grid;gap:16px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.acts .btn:first-child{flex:1}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--cream);padding:14px 22px;border-radius:6px;font-weight:600;max-width:calc(100vw - 32px)}
+@media(max-width:560px){
+  .top img{height:30px}.top b{font-size:18px}.top .link{font-size:16px;padding:10px 4px}.top>div{min-height:64px;gap:8px}
+  main h1{font-size:29px}
+  .list li{grid-template-columns:58px 1fr auto;gap:4px 8px}
+  .two{grid-template-columns:1fr}.adds{grid-template-columns:1fr 1fr;gap:10px}.adds .btn{font-size:18px}
+  .sums div{flex-basis:140px;padding:12px 14px}.sums dd{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div id="door" hidden>
+  <header class="sign">
+    <h1><img src="logo.png" width="800" height="450" alt="Warsavic Terra-Agri Corp"></h1>
+    <p>Our family piggery in the Philippines.</p>
+  </header>
+  <main class="gate" style="max-width:none;margin:0"><div id="gate"></div></main>
+</div>
+<div id="app" hidden></div>
+<dialog id="dlg" aria-labelledby="dlgT"></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="config.js"></script>
+<script>
+'use strict';
+const NAMES = { charlotte: 'Charlotte', tom: 'Tom', tatay: 'Tatay', nanay: 'Nanay', ninang: 'Ninang' };
+const PAIR = { charlotte: 'Tom', tom: 'Charlotte', tatay: 'Nanay', nanay: 'Tatay' };
+const LOGIN = { charlotte: 'owners', tom: 'owners', tatay: 'managers', nanay: 'managers', ninang: 'ninang' };
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const peso = (n, sign) => (n < 0 ? '−' : sign && n > 0 ? '+' : '') + '₱' + Math.abs(n).toLocaleString('en-PH', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const day = (d, o) => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', o);
+const FULL = { day: 'numeric', month: 'short', year: 'numeric' };
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const r2 = n => Math.round(n * 100) / 100;
+const sum = (l, f) => r2(l.reduce((t, e) => t + f(e), 0));
+const pigsN = n => n + (n === 1 ? ' pig' : ' pigs');
+const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { v ? localStorage.setItem(k, v) : localStorage.removeItem(k); } catch (e) {} } };
+const FRESH = { token: null, me: null, entries: [], sums: null, tab: 'home', period: 'all', people: null, code: null, all: false };
+let S = Object.assign({}, FRESH, { token: store.get('warsavic') });
+const ground = () => S.me.role === 'ground', owner = () => S.me.role === 'owner';
+const care = () => esc(S.sums.care.name) || 'the caretaker', Care = () => esc(S.sums.care.name) || 'The caretaker';
+
+/* ---------- what can be entered ---------- */
+// add: button. title: form heading. who: label for the other person. fund: whose money it touches.
+const K = {
+  sale: { add: 'Pigs sold', title: 'Pigs sold', amount: 'Total paid to us', who: 'Sold to (optional)', fund: 'Who has the money?' },
+  expense: { add: 'Money spent', title: 'Money spent', amount: 'Amount', who: 'Paid to (optional)', fund: 'Whose money was used?', what: 'What was it for?',
+    list: ['Feed', 'Medicine and vet', 'Transport', 'Fuel', 'Water and electricity', 'Workers’ pay', 'Pens and building', 'Equipment'] },
+  income: { add: 'Other income', title: 'Other income', amount: 'Amount', who: 'Received from (optional)', fund: 'Who has the money?', what: 'What was it for?' },
+  pigs: { add: 'Pigs bought', title: 'Pigs bought', amount: 'Total cost', who: 'Bought from (optional)', fund: 'Whose money was used?', what: 'What kind of pigs?', list: ['Piglets', 'Growing pigs', 'Sows', 'Boars', 'Mixed'] },
+  died: { add: 'Pigs died or lost', title: 'Pigs died or lost', what: 'What happened?', list: ['Illness', 'Accident', 'Stolen or missing', 'Not known'] },
+  transfer: { add: 'Send money to Ninang', title: 'Money sent to Ninang', amount: 'Amount', who: 'Sent by (optional)', what: 'What is it for?' },
+  back: { add: 'Money back from Ninang', title: 'Money back from Ninang', amount: 'Amount', who: 'Received by (optional)', what: 'What is it for?' },
+  share: { add: 'Caretaker paid', title: 'Caretaker’s share paid', amount: 'Amount paid', fund: 'Whose money was used?' },
+  capital: { add: 'Capital put in', title: 'Capital put in', amount: 'Amount', who: 'Who put it in?', fund: 'Where did it go?' },
+  drawing: { add: 'Money paid back', title: 'Money paid back to Charlotte or Tom', amount: 'Amount', who: 'Paid back to', fund: 'Whose money was used?' }
+};
+const lab = (k, f) => (S.me && ground() && { transfer: { add: 'Money received', title: 'Money received', who: 'Who sent it? (optional)' }, back: { add: 'Money sent back', title: 'Money sent back', who: 'Sent to (optional)' } }[k] || {})[f] || K[k][f];
+const ADDS = {
+  ground: [['Money', ['transfer', 'expense', 'sale', 'share', 'income', 'back']], ['Pigs', ['pigs', 'died']]],
+  manager: [['Money', ['transfer', 'expense', 'sale', 'share', 'income', 'back']], ['Pigs', ['pigs', 'died']]],
+  owner: [['Funding', ['capital', 'transfer', 'drawing', 'back']], ['Farm', ['expense', 'sale', 'share', 'income', 'pigs', 'died']]]
+};
+// Is this money in (1), money out (-1) or just moving between us (0), from where this person sits?
+function sgn(e) {
+  if (e.kind === 'transfer') return ground() ? 1 : 0;
+  if (e.kind === 'back') return ground() ? -1 : 0;
+  if (e.kind === 'died' || (ground() && e.fund !== 'ninang')) return 0;
+  return ['sale', 'income', 'capital'].includes(e.kind) ? 1 : -1;
+}
+
+/* ---------- talking to the script ---------- */
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !window.WARSAVIC.api;
+const ready = !LOCAL ? Promise.resolve() : new Promise(r => { const s = document.createElement('script'); s.src = '../_tools/mock.js'; s.onload = r; document.head.append(s); });
+async function api(fn, ...args) {
+  await ready;
+  const body = { fn, args };
+  let out;
+  if (LOCAL) out = (await window.MOCK).post(body);
+  else {
+    if (!window.WARSAVIC.api) throw new Error('This page is not connected yet.');
+    try { out = await (await fetch(window.WARSAVIC.api, { method: 'POST', body: JSON.stringify(body) })).json(); }
+    catch (e) { throw new Error('No connection. Check your internet, then try again.'); }
+  }
+  if (out.ok) return out.data;
+  if (out.code === 'signin') signedOut();
+  if (out.code === 'newpass') { newPassDoor(); }
+  throw new Error(out.error);
+}
+function take(r) { S.me = r.me; S.entries = r.entries; S.sums = r.sums; }
+function signedOut() { store.set('warsavic', ''); Object.assign(S, FRESH); if ($('#dlg').open) $('#dlg').close(); showDoor(); }
+let toastT;
+function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 3500); }
+// Runs a form's work once at a time, and shows any problem inside the form so nothing typed is lost.
+function onSend(form, work) {
+  form.addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const b = form.querySelector('[type=submit]'), err = form.querySelector('.err');
+    if (b.disabled) return;
+    const was = b.textContent;
+    b.disabled = true; b.textContent = 'One moment…'; err.textContent = '';
+    try { await work(Object.fromEntries(new FormData(form)), b); }
+    catch (e) { err.textContent = e.message; err.scrollIntoView({ block: 'nearest' }); }
+    b.disabled = false; if (b.textContent === 'One moment…') b.textContent = was;
+  });
+}
+
+/* ---------- front door ---------- */
+function showDoor(id, first) {
+  $('#app').hidden = true; $('#door').hidden = false;
+  const g = $('#gate');
+  if (!id) {
+    g.innerHTML = '<h2>Who’s signing in?</h2><div class="names">' + Object.keys(NAMES).map(k => `<button type="button" data-k="${k}">${NAMES[k]}</button>`).join('') + '</div>';
+    g.querySelectorAll('button').forEach(b => { b.onclick = () => showDoor(b.dataset.k); });
+    return;
+  }
+  const both = PAIR[id] ? `You and ${PAIR[id]} share one password.` : '';
+  g.innerHTML = first
+    ? `<h2>Welcome, ${NAMES[id]}</h2><form>
+        <label>Your set-up code<input name="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" required></label>
+        <input name="username" value="${LOGIN[id]}" autocomplete="username" hidden>
+        <label>Choose a password<input name="pass" type="password" autocomplete="new-password" minlength="6" required aria-describedby="ph"></label>
+        <p class="help" id="ph">At least 6 letters or numbers. ${both}</p>
+        <label>Type it again<input name="again" type="password" autocomplete="new-password" required></label>
+        <p class="err" role="alert"></p><button class="btn" type="submit">Save and sign in</button></form>`
+    : `<h2>Hello, ${NAMES[id]}</h2><form>
+        <input name="username" value="${LOGIN[id]}" autocomplete="username" hidden>
+        <label>Password<input name="pass" type="password" autocomplete="current-password" required></label>
+        ${both ? `<p class="help">${both}</p>` : ''}
+        <p class="err" role="alert"></p><button class="btn" type="submit">Sign in</button></form>`;
+  g.insertAdjacentHTML('beforeend', `<div class="row" style="margin-top:14px"><button type="button" class="link" id="swap">${first ? 'I already have a password' : 'I have a set-up code'}</button><button type="button" class="link" id="back">Not ${NAMES[id]}?</button></div>`);
+  $('#swap').onclick = () => showDoor(id, !first);
+  $('#back').onclick = () => showDoor();
+  g.querySelector('input:not([hidden])').focus();
+  onSend(g.querySelector('form'), async v => {
+    if (first && v.pass !== v.again) throw new Error('The two passwords are different. Please type them again.');
+    const r = await (first ? api('firstTime', id, v.code, v.pass) : api('login', id, v.pass));
+    S.token = r.token; store.set('warsavic', r.token); S.me = r.me;
+    if (r.mustChange) return newPassDoor(v.pass);
+    await enter();
+  });
+}
+// First sign-in on the starter password: nothing opens until a new one is chosen.
+function newPassDoor(old) {
+  if (!old || !S.me) return signedOut();
+  const id = S.me.id, two = PAIR[id], g = $('#gate');
+  $('#app').hidden = true; $('#door').hidden = false;
+  g.innerHTML = `<h2>${NAMES[id]}, please choose a new password</h2><form>
+    <p class="help">${two ? `<b>You and ${two} use the same password.</b> The one you choose now will be ${two}’s too, so please tell ${two} what it is.` : 'This password is only for you.'}</p>
+    <input name="username" value="${LOGIN[id]}" autocomplete="username" hidden>
+    <label>New password<input name="pass" type="password" autocomplete="new-password" minlength="6" required aria-describedby="ph"></label>
+    <p class="help" id="ph">At least 6 letters or numbers.</p>
+    <label>Type it again<input name="again" type="password" autocomplete="new-password" required></label>
+    <p class="err" role="alert"></p><button class="btn" type="submit">Save and continue</button></form>`;
+  g.querySelector('[name=pass]').focus();
+  onSend(g.querySelector('form'), async v => {
+    if (v.pass !== v.again) throw new Error('The two passwords are different. Please type them again.');
+    const r = await api('changePass', S.token, old, v.pass);
+    S.token = r.token; store.set('warsavic', r.token);
+    await enter(); toast(two ? `Password saved. Remember to tell ${two}` : 'Password saved');
+  });
+}
+async function enter() {
+  take(await api('load', S.token));
+  $('#door').hidden = true; $('#app').hidden = false; draw(); scrollTo(0, 0);
+}
+
+/* ---------- pieces ---------- */
+const inPeriod = e => S.period === 'all' || e.date.startsWith(S.period);
+const sorted = l => l.slice().sort((a, b) => b.date.localeCompare(a.date) || b.created.localeCompare(a.created));
+const boxes = l => `<dl class="sums">${l.filter(Boolean).map(([t, v, s, c]) => `<div><dt>${t}</dt><dd class="${c || ''}">${v}${s ? `<small>${s}</small>` : ''}</dd></div>`).join('')}</dl>`;
+const owed = () => { const c = S.sums.care; return [`Owed to ${care()}`, peso(Math.max(0, c.owed)), c.owed < 0 ? peso(-c.owed) + ' paid ahead' : peso(c.paid) + ' paid so far']; };
+const batch = d => day(d, FULL);
+const alive = () => sum(S.sums.batches, g => g.left);
+function title(e) {
+  if (e.kind === 'pigs') return `${pigsN(e.pigs)} bought (${esc(e.what.toLowerCase())})`;
+  if (e.kind === 'sale') return `${pigsN(e.pigs)} sold`;
+  if (e.kind === 'died') return `${pigsN(e.pigs)} died or lost`;
+  if (e.kind === 'transfer') return (ground() ? 'Money received: ' : 'Sent to Ninang: ') + esc(e.what);
+  if (e.kind === 'back') return (ground() ? 'Sent back: ' : 'Back from Ninang: ') + esc(e.what);
+  if (e.kind === 'share') return 'Caretaker’s share paid';
+  if (e.kind === 'capital' && ground()) return e.via ? `Money from ${esc(e.via)}` : 'Money received';
+  if (e.kind === 'capital') return `Capital from ${esc(e.party)}`;
+  if (e.kind === 'drawing') return `Paid back to ${esc(e.party)}`;
+  return esc(e.what);
+}
+const kg = n => n.toLocaleString('en-PH', { maximumFractionDigits: 1 }) + ' kg';
+function kgLine(text) { const w = text.split(', ').map(Number), t = sum(w, x => x); return w.length === 1 ? kg(t) : `${kg(t)} in total (${esc(text)})`; }
+function detail(e) {
+  const l = [];
+  if (e.kind === 'died') l.push(esc(e.what));
+  const b = S.sums.batchOf[e.id];
+  if (b) l.push((e.kind === 'pigs' && b !== e.date ? 'Added to the batch of ' : 'Batch of ') + batch(b));
+  if (e.weights) l.push(kgLine(e.weights));
+  if (e.party && !['capital', 'drawing'].includes(e.kind)) l.push(({ sale: 'To ', expense: 'To ' }[e.kind] || (e.kind === 'back' ? (ground() ? 'To ' : 'Received by ') : e.kind === 'share' ? 'To ' : 'From ')) + esc(e.party));
+  if (e.via && !ground()) l.push('Through ' + esc(e.via));
+  if (e.fund && !ground()) l.push(e.fund === 'ninang' ? 'Ninang’s cash' : 'Farm fund');
+  if (e.note) l.push(esc(e.note));
+  l.push('Added by ' + esc(e.byName));
+  return l.join(' · ');
+}
+function row(e, checking) {
+  const s = sgn(e), t = title(e), amount = e.kind === 'died' ? '' : ground() && e.kind === 'pigs' && e.fund !== 'ninang' ? '' : s ? peso(e.amount * s, true) : peso(e.amount);
+  const state = checking ? '' : e.waiting ? `<span class="tag">${e.arrival ? (e.kind === 'capital' ? 'Still to come' : 'Not confirmed by Ninang yet') : 'Not checked yet'}</span>` : e.checkedName ? `<span class="m">${e.arrival ? 'Arrived, confirmed' : 'Checked'} by ${esc(e.checkedName)}</span>` : '';
+  return `<li><span class="d">${day(e.date, { day: 'numeric', month: 'short' })}</span><span class="w">${t}<span class="m">${detail(e)}</span>${state}</span>
+    <span class="a"><span class="${s > 0 ? 'in' : s < 0 ? 'out' : ''}">${amount}</span>${e.canCheck && checking ? `<button type="button" class="btn small" data-check="${esc(e.id)}" aria-label="${ground() ? 'It arrived' : 'Checked'}: ${t}">${ground() ? 'It arrived' : 'Checked'}</button>` : ''}${e.canChange ? `<button type="button" class="link" data-edit="${esc(e.id)}" aria-label="Change ${t}">Change</button>` : ''}</span></li>`;
+}
+function listing(l) {
+  if (!l.length) return '<p class="empty">Nothing here yet. Entries show up as soon as they are saved.</p>';
+  let h = '', m = '';
+  sorted(l).forEach(e => {
+    const mk = e.date.slice(0, 7);
+    if (mk !== m) { h += (m ? '</ul>' : '') + `<h3 class="month">${day(e.date, { month: 'long', year: 'numeric' })}</h3><ul class="list">`; m = mk; }
+    h += row(e);
+  });
+  return h + '</ul>';
+}
+const table = (heads, rows) => `<div class="scroll"><table><thead><tr>${heads.map(h => `<th class="${h[1] || ''}">${h[0]}</th>`).join('')}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td class="${heads[i][1] || ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+function periodPick() {
+  const months = [...new Set(S.entries.map(e => e.date.slice(0, 7)))].sort().reverse(), years = [...new Set(months.map(m => m.slice(0, 4)))];
+  if (S.period !== 'all' && !months.concat(years).includes(S.period)) S.period = 'all';
+  const o = (v, t) => `<option value="${v}"${S.period === v ? ' selected' : ''}>${t}</option>`;
+  return `<select class="pick" id="period" aria-label="Dates to show">${o('all', 'All dates')}${years.map(y => o(y, y)).join('')}${months.map(m => o(m, day(m + '-01', { month: 'long', year: 'numeric' }))).join('')}</select>`;
+}
+
+/* ---------- pages ---------- */
+const ROLE = {
+  owner: 'You put in the capital and can see and change everything.',
+  manager: 'You run the farm. Send money to Ninang, check what Ninang enters, and record anything you pay for or receive yourselves.',
+  ground: 'You look after the farm day to day. Record the money you receive and spend, and what happens with the pigs.'
+};
+function home() {
+  const f = S.sums.funds, todo = sorted(S.entries.filter(e => e.canCheck)), waiting = S.entries.filter(e => e.waiting).length;
+  const top = ground()
+    ? [['Cash you should have', peso(f.ninang), f.onway ? peso(f.onway) + ' still to come' : ''], ['Pigs on the farm', alive()], owed()]
+    : [['Farm fund', peso(f.farm)], ['Ninang’s cash', peso(f.ninang), [f.onway && peso(f.onway) + ' on its way', f.tocome && peso(f.tocome) + ' still to come'].filter(Boolean).join('<br>')], ['Pigs on the farm', alive()], owed()];
+  return `<h1>Hello, ${S.me.name}</h1><p class="note">${ROLE[S.me.role]}</p>${boxes(top)}
+  ${todo.length ? `<section><h2>${ground() ? 'Money still to come' : `To check (${todo.length})`}</h2>${ground() ? '<p class="note">Tap It arrived when you have the money, even if only part of it came.</p>' : '<p class="note">Entries from Ninang. Tap Checked if it looks right, or Change to correct it.</p>'}<ul class="list">${(S.all || ground() ? todo : todo.slice(0, 3)).map(e => row(e, true)).join('')}</ul>${!S.all && !ground() && todo.length > 3 ? `<button type="button" class="link" id="all">Show all ${todo.length}</button>` : ''}</section>`
+    : !ground() && S.entries.length ? `<p class="note" style="margin-bottom:34px">Nothing to check. ${waiting ? 'Ninang still has money to confirm.' : 'Everything is up to date.'}</p>` : ''}
+  ${ADDS[S.me.role].map(([h, l]) => `<section class="tight"><h2>${h}</h2><div class="adds">${l.map((k, i) => `<button type="button" class="btn${i < 2 ? '' : ' line'}" data-add="${k}">${lab(k, 'add')}</button>`).join('')}</div></section>`).join('')}`;
+}
+function money() {
+  const l = S.entries.filter(e => inPeriod(e) && e.kind !== 'died' && (!ground() || sgn(e))), f = S.sums.funds;
+  const inn = sum(l.filter(e => sgn(e) > 0 && !(e.arrival && e.waiting)), e => e.amount), out = sum(l.filter(e => sgn(e) < 0), e => e.amount);
+  return `<div class="head"><h1>Money</h1><div class="row">${periodPick()}${owner() ? '<button type="button" class="btn line" id="csv">Download spreadsheet</button>' : ''}</div></div>
+  ${boxes([['Money in', peso(inn), ground() ? '' : 'Including capital', 'in'], ['Money out', peso(out), '', 'out'], ground() ? ['Cash you should have now', peso(f.ninang)] : ['Held now, all together', peso(r2(f.farm + f.ninang + f.onway))]])}${listing(l)}`;
+}
+function pigs() {
+  const b = S.sums.batches.slice().reverse(), s = S.sums.sales;
+  return `<h1>Pigs and sales</h1>
+  ${boxes([['On the farm', alive()], ['Bought', sum(b, x => x.bought)], ['Sold', sum(b, x => x.sold)], ['Died or lost', sum(b, x => x.died)]])}
+  <section><h2>Batches</h2><p class="note">Each batch is known by the date its first pigs were bought. Pigs added later are listed under it with their own date.</p>${b.length ? table([['Batch'], ['Pigs bought'], ['On farm', 'n'], ['Sold', 'n'], ['Died', 'n'], ['Average weight sold', 'n'], ['Costs so far', 'n'], ['Sales', 'n']], b.map(x => [`<b>${batch(x.date)}</b>`, x.buys.map((p, i) => `${day(p.date, FULL)}: ${p.pigs} ${esc(p.what.toLowerCase())}${i ? ' (added)' : ''}, ${peso(p.amount)}`).join('<br>'), `${x.left} of ${x.bought}`, x.sold, x.died, x.sold ? kg(x.kg / x.sold) : 'None yet', peso(x.costs), peso(x.sales)])) : '<p class="empty">No pigs bought yet.</p>'}</section>
+  <section><h2>Sales and the 50% share</h2><p class="note">Net profit is the sale less what those pigs cost to buy and keep. ${Care()} gets half of it. If a sale makes a loss, there is no share to pay.</p>${s.length ? table([['Date'], ['Batch'], ['Pigs', 'n'], ['Weight', 'n'], ['Per kilo', 'n'], ['Sold for', 'n'], ['Their costs', 'n'], ['Net profit', 'n'], ['Caretaker’s 50%', 'n'], ['Warsavic keeps', 'n']], s.map(x => [day(x.date, FULL), batch(x.batch), x.pigs, x.kg ? kg(x.kg) : 'Not given', x.kg ? peso(r2(x.amount / x.kg)) : 'Not known', peso(x.amount), peso(x.cost), peso(x.profit), `<b>${peso(x.share)}</b>`, peso(x.kept)])) : '<p class="empty">No sales yet.</p>'}
+  ${boxes([[`${Care()} has earned`, peso(S.sums.care.earned)], ['Paid so far', peso(S.sums.care.paid)], S.sums.care.owed < 0 ? ['Paid ahead', peso(-S.sums.care.owed)] : ['Still owed', peso(S.sums.care.owed)]])}</section>`;
+}
+function accounts() {
+  const u = S.sums, names = ['Charlotte and Tom', 'Charlotte', 'Tom'].filter(n => u.capital[n] || u.back[n]), tot = sum(names, n => u.capital[n] || 0), back = sum(names, n => u.back[n] || 0);
+  const ex = S.entries.filter(e => e.kind === 'expense' || e.kind === 'pigs').filter(inPeriod), cats = {};
+  ex.forEach(e => { const n = e.kind === 'pigs' ? 'Buying pigs' : e.what; cats[n] = (cats[n] || 0) + e.amount; });
+  const cl = Object.entries(cats).sort((a, b) => b[1] - a[1]), spent = sum(cl, x => x[1]);
+  const line = (t, v, b) => `<tr${b ? ' class="tot"' : ''}><td>${t}</td><td class="n">${peso(v)}</td></tr>`;
+  return `<h1>Accounts</h1>
+  <section style="margin-top:22px"><h2>Capital</h2>${u.funds.tocome ? `<p class="note">${peso(u.funds.tocome)} more is still to come. It’s added here once Ninang says it has arrived.</p>` : ''}${!names.length ? '<p class="empty">No capital has arrived yet.</p>' : table([['Funder'], ['Put in', 'n'], ['Paid back', 'n'], ['Still in Warsavic', 'n']], names.map(n => [n, peso(u.capital[n] || 0), peso(u.back[n] || 0), peso(r2((u.capital[n] || 0) - (u.back[n] || 0)))]).concat([['<b>Together</b>', `<b>${peso(tot)}</b>`, `<b>${peso(back)}</b>`, `<b>${peso(r2(tot - back))}</b>`]]))}</section>
+  <section class="half"><div><h2>Profit so far</h2><table>${line('Net profit from pig sales', u.saleProfit)}${line(`Less ${care()}’s share`, -u.care.earned)}${line('Other income', u.other)}${line('Less farm costs (pens, equipment)', -u.farmCosts)}${u.lost ? line('Less pigs lost with no sale', -u.lost) : ''}${line('Kept by Warsavic', u.kept, 1)}</table></div>
+  <div><h2>Where the money is now</h2><table>${line('Farm fund', u.funds.farm)}${line('Ninang’s cash', u.funds.ninang)}${u.funds.onway ? line('On its way', u.funds.onway) : ''}${line('Spent on pigs still on the farm', u.inPigs)}${line(u.care.owed < 0 ? `Paid ahead to ${care()}` : `Less owed to ${care()}`, -u.care.owed)}${line('Capital still in, plus profit kept', r2(u.funds.farm + u.funds.ninang + u.funds.onway + u.inPigs - u.care.owed), 1)}</table></div></section>
+  <section><div class="head"><h2>Where the spending went</h2>${periodPick()}</div>${cl.length ? `<div class="bars">${cl.map(([n, v]) => `<div><span>${esc(n)}</span><b>${peso(r2(v))} (${Math.round(v / spent * 100)}%)</b><i style="width:${v / cl[0][1] * 100}%"></i></div>`).join('')}</div>` : '<p class="empty">No spending in these dates yet.</p>'}</section>`;
+}
+function peopleTab() {
+  const does = { owners: ['Funders', 'Put in the capital. See and change everything.'], managers: ['Farm managers, from the UK', 'Hold the farm fund, send money to Ninang, check Ninang’s entries.'], ninang: ['Runs the farm day to day', 'Records money and pigs on the farm. Sees Ninang’s own cash and the pigs, not the full accounts.'] };
+  return `<h1>People</h1><p class="note">There are three passwords. A set-up code lets someone choose a new one. It works once and lasts 14 days, and the old password stops working straight away.</p>
+  ${S.code ? `<div class="codebox"><p>Set-up code for ${esc(S.code.name)}</p><p class="code">${S.code.code}</p><p class="note">Send it privately now. It won’t be shown again.</p></div>` : ''}
+  <ul class="people">${(S.people || []).map(p => `<li><span><b>${p.name}</b><span class="note" style="display:block;margin:0">${does[p.id][0]}. ${does[p.id][1]}<br>${p.ready ? 'Own password chosen.' : 'Has not chosen their own password yet.'}</span></span>${p.id === 'owners' ? '' : `<button type="button" class="btn line" data-reset="${p.id}">New set-up code</button>`}</li>`).join('') || '<li>Loading…</li>'}
+  <li><span><b>${esc(S.sums.care.name) || 'Caretaker'}</b><span class="note" style="display:block;margin:0">Looks after the pigs. Gets 50% of the net profit of every sale. Has no login.</span></span><button type="button" class="btn line" id="care">${S.sums.care.name ? 'Change name' : 'Add name'}</button></li></ul>`;
+}
+const PAGES = { home: ['Home', home], money: ['Money', money], pigs: ['Pigs and sales', pigs], accounts: ['Accounts', accounts], people: ['People', peopleTab] };
+function draw() {
+  const tabs = ['home', 'money', 'pigs'].concat(owner() ? ['accounts', 'people'] : S.me.role === 'manager' ? ['accounts'] : []);
+  if (!tabs.includes(S.tab)) S.tab = 'home';
+  const nav = $('.tabs'), x = nav ? nav.scrollLeft : 0;
+  $('#app').innerHTML = `<header class="top"><div><img src="pig.png" alt=""><b>WARSAVIC</b><button type="button" class="link" id="pass">Password</button><button type="button" class="link" id="bye">Sign out</button></div></header>
+    <main><nav class="tabs">${tabs.map(k => `<button type="button" data-tab="${k}"${k === S.tab ? ' aria-current="page"' : ''}>${PAGES[k][0]}</button>`).join('')}</nav>${PAGES[S.tab][1]()}</main>`;
+  $('.tabs').scrollLeft = x;
+}
+$('#app').addEventListener('change', e => { if (e.target.id === 'period') { S.period = e.target.value; draw(); $('#period').focus(); } });
+$('#app').addEventListener('click', async ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.add) return entryForm(d.add);
+  if (d.edit) { const e = S.entries.find(x => x.id === d.edit); return entryForm(e.kind, e); }
+  if (d.check && ground()) return arrivedForm(S.entries.find(x => x.id === d.check));
+  if (d.check) {
+    b.disabled = true; b.textContent = 'One moment…';
+    try { take(await api('check', S.token, d.check)); draw(); toast('Marked as checked'); }
+    catch (e) { if (S.me) draw(); toast(e.message); }
+    return;
+  }
+  if (d.tab) {
+    S.tab = d.tab; S.code = null; S.all = false; draw(); $(`[data-tab=${d.tab}]`).focus();
+    if (d.tab === 'people') { try { S.people = await api('people', S.token); if (S.tab === 'people') draw(); } catch (e) { toast(e.message); } }
+    return;
+  }
+  if (d.reset) {
+    const p = S.people.find(x => x.id === d.reset);
+    return ask(`New set-up code for ${p.name}?`, 'The current password will stop working and they will be signed out.', 'Make new code', async () => {
+      const code = await api('resetPerson', S.token, p.id); S.code = { name: p.name, code }; S.people = await api('people', S.token); draw(); scrollTo(0, 0);
+    });
+  }
+  if (b.id === 'care') {
+    show(`<h2 id="dlgT">Who looks after the pigs?</h2><form><label>Name<input name="name" maxlength="60" required value="${esc(S.sums.care.name)}"></label><p class="err" role="alert"></p><div class="acts"><button class="btn" type="submit">Save</button><button type="button" class="btn line" data-close>Cancel</button></div></form>`);
+    return onSend(dlg.querySelector('form'), async v => { take(await api('setCaretaker', S.token, v.name)); dlg.close(); draw(); toast('Saved'); });
+  }
+  if (b.id === 'all') { S.all = true; draw(); return $('[data-check]').focus(); }
+  if (b.id === 'csv') return csv();
+  if (b.id === 'pass') return passForm();
+  if (b.id === 'bye') { const t = S.token; signedOut(); api('logout', t).catch(() => {}); }
+});
+
+/* ---------- forms ---------- */
+const dlg = $('#dlg');
+function show(html) { dlg.innerHTML = html; dlg.showModal(); const c = dlg.querySelector('[data-close]'); if (c) c.onclick = () => dlg.close(); }
+function ask(head, text, yes, work) {
+  show(`<h2 id="dlgT">${head}</h2><form><p>${text}</p><p class="err" role="alert"></p><div class="acts"><button class="btn" type="submit">${yes}</button><button type="button" class="btn line" data-close>Cancel</button></div></form>`);
+  onSend(dlg.querySelector('form'), async () => { await work(); dlg.close(); });
+}
+const opt = (v, t, on) => `<option value="${esc(v)}"${on ? ' selected' : ''}>${t}</option>`;
+function entryForm(kind, e) {
+  const k = K[kind], old = !!e, v = e || { date: today(), amount: '', what: '', pigs: '', party: '', note: '', group: '', fund: '' };
+  const id = old ? e.id : Array.from(crypto.getRandomValues(new Uint8Array(10)), x => x.toString(16).padStart(2, '0')).join('');
+  if ((kind === 'sale' || kind === 'died') && !old && !alive()) return show(`<h2 id="dlgT">${k.title}</h2><p>There are no pigs on the farm in the book yet. Add them under Pigs bought first.</p><div class="acts" style="margin-top:18px"><button type="button" class="btn" data-close>OK</button></div>`);
+  const other = k.list && v.what && !k.list.includes(v.what), f = [];
+  const pigsF = ['pigs', 'sale', 'died'].includes(kind) ? `<label>How many pigs?<input name="pigs" inputmode="numeric" pattern="[0-9]*" required value="${v.pigs || ''}"></label>` : '';
+  const dateF = `<label>Date<input name="date" type="date" required value="${esc(v.date)}"></label>`;
+  const amountF = k.amount ? `<label>${k.amount} in pesos (₱)<input name="amount" inputmode="decimal" required value="${v.amount}"></label>` : '';
+  const whatF = !k.what ? '' : k.list
+    ? `<label>${k.what}<select name="pick" required>${opt('', 'Choose one', !v.what)}${k.list.map(o => opt(o, o, o === v.what)).join('')}${opt('other', 'Something else', other)}</select></label><label id="oth"${other ? '' : ' hidden'}>Please say what<input name="other" maxlength="120" value="${other ? esc(v.what) : ''}"></label>`
+    : `<label>${k.what}<input name="other" maxlength="120" required value="${esc(v.what)}"></label>`;
+  if (kind === 'expense') f.push(whatF);
+  f.push(`<div class="two">${pigsF}${amountF}${pigsF && amountF ? '' : dateF}</div>`, kind === 'sale' ? '<fieldset id="kilos" hidden></fieldset>' : '', pigsF && amountF ? dateF : '', kind === 'expense' ? '' : whatF);
+  if (k.fund && !ground()) f.push(`<label>${k.fund}<select name="fund">${opt('farm', 'Farm fund', v.fund ? v.fund === 'farm' : kind !== 'capital')}${opt('ninang', 'Ninang’s cash', v.fund ? v.fund === 'ninang' : kind === 'capital')}</select></label>`);
+  if (kind === 'capital' || kind === 'drawing') f.push(`<label>${k.who}<select name="party">${['Charlotte and Tom', 'Charlotte', 'Tom'].map(n => opt(n, n, n === v.party)).join('')}</select></label>`);
+  if (kind === 'capital') f.push(`<label id="via"${v.fund === 'farm' ? ' hidden' : ''}>Who is paying Ninang? (optional)<input name="via" maxlength="120" value="${esc(v.via)}"></label>`);
+  if (k.who && kind !== 'capital' && kind !== 'drawing') f.push(`<label>${lab(kind, 'who')}<input name="party" maxlength="120" value="${esc(v.party)}"></label>`);
+  f.push(`<label>Note (optional)<textarea name="note" maxlength="500">${esc(v.note)}</textarea></label>`);
+  const tips = { capital: 'Money for Ninang shows as still to come until Ninang says it has arrived.', pigs: (old ? 'Use the date these pigs were bought.' : alive() ? `These will be added to the ${batch(S.sums.batches[S.sums.batches.length - 1].date)} batch. Put the date these pigs were bought, and the batch keeps its first date.` : 'This starts a new batch, known by the date you put here.') + ' The cost is counted as spending already, so don’t add it again.',
+    expense: 'This comes off before the caretaker’s 50%, unless it’s for pens, building or equipment.' + (alive() || !S.sums.batches.length ? '' : ' There are no pigs on the farm now, so it counts towards the next batch. If it was for the last batch, use the date those pigs were sold.'),
+    sale: 'The caretaker’s 50% of the net profit is worked out for you after you save.', share: S.sums.care.owed > 0 ? `${Care()} is owed ${peso(S.sums.care.owed)}.` : `Nothing is owed to ${care()} at the moment.`,
+    transfer: ground() ? 'Only add this if it isn’t already on your Home page to confirm.' : 'Ninang will be asked to confirm when it arrives.' };
+  if (tips[kind]) f.push(`<p class="note">${tips[kind]}</p>`);
+  show(`<h2 id="dlgT">${old ? 'Change: ' : ''}${lab(kind, 'title')}</h2><form>${f.join('')}<p class="err" role="alert"></p>
+    <div class="acts"><button class="btn" type="submit">Save</button><button type="button" class="btn line" data-close>Cancel</button>${old ? '<button type="button" class="btn line" id="rem">Remove</button>' : ''}</div></form>`);
+  const form = dlg.querySelector('form');
+  if (k.list) { form.other.required = !!other; form.pick.onchange = () => { const o = form.pick.value === 'other'; $('#oth').hidden = !o; form.other.required = o; if (o) form.other.focus(); }; }
+  if (kind === 'capital') form.fund.onchange = () => { $('#via').hidden = form.fund.value === 'farm'; };
+  if (kind === 'sale') {
+    // One weight box per pig. What has been typed stays put when the number changes.
+    const typed = v.weights ? v.weights.split(', ') : [], box = $('#kilos');
+    const total = () => { const w = typed.slice(0, box.querySelectorAll('input').length).map(Number).filter(x => x > 0), t = sum(w, x => x), a = Number(form.amount.value.replace(/[₱,\s]/g, '')); $('#kgsum').textContent = t ? `Total ${kg(t)}${a > 0 && w.length === box.querySelectorAll('input').length ? `, ${peso(r2(a / t))} per kilo` : ''}` : ''; };
+    const boxes = () => {
+      const n = Math.min(100, Math.floor(Number(form.pigs.value)) || 0); box.hidden = n < 1;
+      box.innerHTML = `<legend>Weight of each pig in kilos</legend><div class="kilos">${Array.from({ length: n }, (_, i) => `<label>Pig ${i + 1}<input inputmode="decimal" required data-i="${i}" value="${esc(typed[i] || '')}"></label>`).join('')}</div><p id="kgsum" class="note"></p>`;
+      total();
+    };
+    box.oninput = e => { typed[e.target.dataset.i] = e.target.value.trim().replace(',', '.'); total(); };
+    form.pigs.oninput = boxes; form.amount.oninput = total; boxes();
+    form.weights = () => typed.slice(0, box.querySelectorAll('input').length);
+  }
+  let sure = '';
+  onSend(form, async (x, b) => {
+    const amount = kind === 'died' ? 0 : Number(x.amount.replace(/[₱,\s]/g, ''));
+    if (kind !== 'died' && !(amount > 0)) throw new Error('Please enter the amount as a number, for example 1500.');
+    const near = q => Math.abs(new Date(q.date) - new Date(x.date)) < 7 * 864e5, key = amount + x.date;
+    const twin = !old && sure !== key && ['transfer', 'back', 'share', 'sale'].includes(kind) && S.entries.find(q => q.kind === kind && q.amount === amount && near(q));
+    if (twin) { sure = key; b.textContent = 'Save anyway'; throw new Error(`${twin.byName} already added ${peso(amount)} on ${day(twin.date, FULL)}. If this is the same money, tap Cancel. If it’s different, tap Save anyway.`); }
+    take(await api('save', S.token, { id, kind, date: x.date, amount, what: x.pick && x.pick !== 'other' ? x.pick : x.other || '', pigs: x.pigs || '', weights: kind === 'sale' ? form.weights() : '', fund: x.fund || '', party: x.party || '', via: x.via || '', note: x.note }));
+    S.period = 'all'; dlg.close(); draw();
+    const s = kind === 'sale' && S.sums.sales.find(q => q.id === id);
+    toast(s ? `Saved. ${Care()}’s share: ${peso(s.share)}`.replace(/&#39;/g, '’') : old ? 'Changes saved' : 'Saved');
+  });
+  if (old) $('#rem').onclick = () => { dlg.close(); ask('Remove this entry?', `${title(e)}${e.amount ? ', ' + peso(e.amount) : ''}, ${day(e.date, FULL)}.`, 'Remove it', async () => { take(await api('remove', S.token, id)); draw(); toast('Removed'); }); };
+}
+function arrivedForm(e) {
+  show(`<h2 id="dlgT">${title(e)}</h2><form><p>Expected: ${peso(e.amount)}. If only part of it came, change the amount. The rest will stay as still to come.</p>
+    <div class="two"><label>How much arrived? (₱)<input name="amount" inputmode="decimal" required value="${e.amount}"></label><label>Date it arrived<input name="date" type="date" required value="${today()}"></label></div>
+    <p class="err" role="alert"></p><div class="acts"><button class="btn" type="submit">Yes, it arrived</button><button type="button" class="btn line" data-close>Cancel</button></div></form>`);
+  onSend(dlg.querySelector('form'), async x => {
+    const n = Number(x.amount.replace(/[₱,\s]/g, ''));
+    take(await api('arrived', S.token, e.id, n, x.date)); dlg.close(); draw(); toast(n < e.amount ? `Saved. ${peso(r2(e.amount - n))} still to come` : 'Saved. All of it has arrived');
+  });
+}
+function passForm() {
+  const two = PAIR[S.me.id];
+  show(`<h2 id="dlgT">Change password</h2><form>${two ? `<p>You and ${two} share this password. ${two} will need the new one to sign in again.</p>` : ''}
+    <label>Current password<input name="old" type="password" autocomplete="current-password" required></label>
+    <label>New password<input name="pass" type="password" autocomplete="new-password" minlength="6" required></label>
+    <label>Type the new one again<input name="again" type="password" autocomplete="new-password" required></label>
+    <p class="err" role="alert"></p><div class="acts"><button class="btn" type="submit">Save</button><button type="button" class="btn line" data-close>Cancel</button></div></form>`);
+  onSend(dlg.querySelector('form'), async v => {
+    if (v.pass !== v.again) throw new Error('The two new passwords are different. Please type them again.');
+    const r = await api('changePass', S.token, v.old, v.pass); S.token = r.token; store.set('warsavic', r.token); dlg.close(); toast('Password changed');
+  });
+}
+function csv() {
+  const q = v => { v = String(v == null ? '' : v); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
+  const rows = sorted(S.entries.filter(inPeriod)).map(e => { const s = sgn(e) ; return [q(e.date), q(K[e.kind].title), q(e.what), e.pigs || '', q(e.weights), s > 0 ? e.amount : '', s < 0 ? e.amount : '', s || !e.amount ? '' : e.amount, q({ farm: 'Farm fund', ninang: 'Ninang' }[e.fund]), q(e.party), q(e.via), q(e.note), q(e.byName), q(e.arrival && e.waiting ? 'Still to come' : e.checkedName)].join(','); });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob(['\ufeff' + ['Date,Type,What,Pigs,Weights (kg),Money in (PHP),Money out (PHP),Moved between us (PHP),Whose money,Who,Through,Note,Added by,Checked by', ...rows].join('\r\n')], { type: 'text/csv' }));
+  a.download = 'Warsavic ' + today() + '.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+
+/* ---------- start ---------- */
+(async () => {
+  if (!S.token) return showDoor();
+  try { await enter(); }
+  catch (e) { if (S.token) { showDoor(); toast(e.message); } }
+})();
+// Coming back to the page picks up what others have added.
+document.addEventListener('visibilitychange', async () => {
+  if (document.hidden || !S.me || dlg.open) return;
+  try { const r = await api('load', S.token); if (!dlg.open && S.me) { take(r); draw(); } } catch (e) {}
+});
+</script>
+</body>
+</html>
