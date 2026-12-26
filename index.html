@@ -44,6 +44,7 @@ textarea{min-height:76px;resize:vertical}
 .sign{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:32px;text-align:center}
 .sign img{width:min(100%,680px);height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
 .sign p{font-size:21px;max-width:26em;text-wrap:balance;color:var(--hide)}
+.sign .tag{font:700 clamp(28px,4vw,40px)/1.15 var(--slab);color:var(--ink);margin:12px 0 0}
 .gate{background:var(--ink);color:var(--cream);display:flex;flex-direction:column;justify-content:center;padding:40px clamp(20px,6vw,88px)}
 .gate>div{width:100%;max-width:440px}
 .gate h2{font-size:34px;margin-bottom:20px}
@@ -141,7 +142,8 @@ dialog form{display:grid;gap:16px}
 <div id="door" hidden>
   <header class="sign">
     <h1><img src="logo.png" width="800" height="450" alt="Warsavic Terra-Agri Corp"></h1>
-    <p>Our family piggery in the Philippines.</p>
+    <p class="tag">Three families. One farm.</p>
+    <p>Warsavic joins three family names in one. We raise our pigs in the Philippines, and we put our name to every one.</p>
   </header>
   <main class="gate" style="max-width:none;margin:0"><div id="gate"></div></main>
 </div>
