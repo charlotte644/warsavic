@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#f7efda">
+<meta name="description" content="See the price per kilo and reserve your pigs. From our family to yours.">
+<meta property="og:title" content="Pigs from Warsavic">
+<meta property="og:description" content="See the price per kilo and reserve your pigs. From our family to yours.">
+<meta property="og:image" content="https://warsavic.hammer-and-pen.com/icon-512.png">
+<title>Pigs from Warsavic</title>
+<link rel="icon" href="icon-180.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cabin:wght@400;500;600;700&family=Zilla+Slab:wght@600;700&display=swap">
+<style>
+:root{--cream:#f7efda;--paper:#fffaf0;--line:#ddcfb2;--ink:#2b1d1a;--soft:#6b5850;--hide:#43302b;--out:#9a3a24;
+  --slab:"Zilla Slab",Rockwell,"Roboto Slab",Georgia,serif;--sans:Cabin,"Trebuchet MS",Verdana,sans-serif}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{color-scheme:light;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 18px/1.5 var(--sans)}
+h1,h2{font-family:var(--slab);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,42px)}h2{font-size:26px}
+p,dl,dd,fieldset{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #c08a3e;outline-offset:2px}
+header{text-align:center;padding:12px 16px 0}
+header img{width:min(100%,400px);height:auto;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+header p{font:700 22px var(--slab)}
+main{max-width:1000px;margin:0 auto;padding:36px 20px 72px}
+.mid{max-width:620px;margin:0 auto;display:grid;gap:18px}
+.look{background:#efe0bb;padding:14px 20px;text-align:center;font-weight:600}
+.shop{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.facts{margin-top:22px;border-top:2px solid var(--ink)}
+.facts div{display:flex;justify-content:space-between;gap:20px;padding:12px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--soft)}.facts dd{font-weight:700;text-align:right;overflow-wrap:anywhere}
+.facts .big dd{font:700 30px/1.1 var(--slab)}.facts .big{align-items:baseline}
+.how{margin-top:26px;color:var(--hide)}.how h2{font-size:21px;color:var(--ink);margin-bottom:6px}
+form{display:grid;gap:18px}
+label,legend{display:block;font-weight:600;padding:0}
+fieldset{border:0;padding:0;min-width:0}
+input,textarea{display:block;width:100%;margin-top:6px;padding:12px;min-height:50px;background:#fff;border:1.5px solid #a18f7a;border-radius:6px;font-weight:400}
+textarea{min-height:76px;resize:vertical}
+.step{display:grid;grid-template-columns:56px 1fr 56px;gap:8px;margin-top:6px}
+.step input{margin:0;text-align:center;font:700 24px var(--slab)}
+.step button{border:1.5px solid var(--ink);border-radius:6px;background:transparent;font-size:26px;line-height:1}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.ways label{display:flex;align-items:center;gap:10px;padding:10px 14px;min-height:52px;border:1.5px solid #a18f7a;border-radius:6px;background:#fff;cursor:pointer}
+.ways label:has(:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.ways input{width:20px;height:20px;min-height:0;margin:0;accent-color:var(--ink)}
+.est{background:var(--ink);color:var(--cream);border-radius:6px;padding:18px 20px}
+.est b{display:block;font:700 36px/1.15 var(--slab);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.est span{color:#dccbb5}
+.btn{border:2px solid var(--ink);background:var(--ink);color:var(--cream);border-radius:6px;padding:14px 20px;font-weight:700;min-height:56px}
+.btn:hover{background:var(--hide)}.btn[disabled]{opacity:.6;cursor:not-allowed}
+.note{color:var(--soft);font-size:16px}
+.err{color:var(--out);font-weight:600}.err:empty{display:none}
+.ref{font:700 34px var(--slab);letter-spacing:.08em;user-select:all}
+.trap{position:absolute;left:-9999px}
+a{color:inherit;text-underline-offset:4px}
+@media(max-width:820px){.shop{grid-template-columns:1fr;gap:36px}main{padding-top:24px}header img{width:min(82%,320px)}}
+</style>
+</head>
+<body>
+<p class="look" id="look" hidden>Only you can see this. Buyers still see “no pigs for sale” until you open it.</p>
+<header><img src="logo.png?v=2" width="800" height="450" alt="Warsavic Terra-Agri"><p>From our family to yours.</p></header>
+<main id="main" aria-live="polite"><p class="mid" style="text-align:center">One moment…</p></main>
+
+<script src="config.js"></script>
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const peso = n => '₱' + n.toLocaleString('en-PH', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 });
+const kg = n => n.toLocaleString('en-PH', { maximumFractionDigits: 2 }) + ' kg';
+const pigsN = n => n + (n === 1 ? ' pig' : ' pigs');
+const day = d => new Date(d + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+const today = () => { const d = new Date(); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10); };
+const total = (n, s) => Math.round(n * s.kg * s.price * 100) / 100;
+
+const LOCAL = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) && !window.WARSAVIC.api;
+const ready = !LOCAL ? Promise.resolve() : new Promise(r => { const s = document.createElement('script'); s.src = '../_tools/mock.js'; s.onload = r; document.head.append(s); });
+async function api(fn, ...args) {
+  await ready;
+  let out;
+  if (LOCAL) out = (await window.MOCK).post({ fn, args });
+  else {
+    try { out = await (await fetch(window.WARSAVIC.api, { method: 'POST', body: JSON.stringify({ fn, args }) })).json(); }
+    catch (e) { throw new Error('No connection. Check your internet, then try again.'); }
+  }
+  if (out.ok) return out.data;
+  const e = new Error(out.error); e.code = out.code; throw e;
+}
+// Only Charlotte and Tom's own sign-in lets them look before it opens.
+let token = ''; if (/[?&]look/.test(location.search)) try { token = localStorage.getItem('warsavic') || ''; } catch (e) {}
+const mid = h => { $('#main').innerHTML = `<div class="mid">${h}</div>`; };
+const call = s => s.phone ? `<p>Questions? Call or message <a href="tel:${esc(s.phone.replace(/[^\d+]/g, ''))}">${esc(s.phone)}</a>.</p>` : '';
+
+function closed() { mid('<h1>No pigs for sale just now</h1><p>We open this page when our pigs are ready. Please check back soon.</p>'); }
+function soldOut(s) { mid(`<h1>All our pigs are reserved</h1><p>Thank you. Please check back, as a pig sometimes becomes free again.</p>${call(s)}`); }
+function open(s, kept) {
+  const id = Array.from(crypto.getRandomValues(new Uint8Array(10)), x => x.toString(16).padStart(2, '0')).join('');
+  const v = kept || { pigs: 1, how: 'collect' };
+  $('#main').innerHTML = `<div class="shop"><section>
+      <h1>Our pigs are ready</h1>
+      <dl class="facts">
+        <div class="big"><dt>Price per kilo, live weight</dt><dd>${peso(s.price)}</dd></div>
+        <div><dt>Estimated weight</dt><dd>About ${kg(s.kg)} each</dd></div>
+        <div><dt>Still available</dt><dd>${pigsN(s.left)}</dd></div>
+        ${s.from ? `<div><dt>Ready from</dt><dd>${day(s.from)}</dd></div>` : ''}
+        <div><dt>Collect from</dt><dd>${esc(s.place)}</dd></div>
+      </dl>
+      ${s.note ? `<p style="margin-top:18px">${esc(s.note)}</p>` : ''}
+      <div class="how"><h2>How the price works</h2><p>The price per kilo is fixed when you reserve. The weight is only our estimate. We confirm the actual weight of your pigs on ${s.delivery ? 'collection or delivery' : 'collection'}, and that decides the final price.</p></div>
+      <div style="margin-top:18px">${call(s)}</div>
+    </section>
+    <form><h2>Reserve your pigs</h2>
+      <div><label for="pigs">How many pigs would you like?</label><div class="step"><button type="button" data-by="-1" aria-label="One fewer">−</button><input id="pigs" name="pigs" inputmode="numeric" pattern="[0-9]*" required value="${esc(v.pigs)}"><button type="button" data-by="1" aria-label="One more">+</button></div></div>
+      <div class="est" role="status"><span>Estimated price</span><b id="sum"></b><span id="sums"></span></div>
+      ${s.delivery ? `<fieldset><legend>How would you like to get them?</legend><div class="ways"><label><input type="radio" name="how" value="collect"${v.how !== 'deliver' ? ' checked' : ''}>I’ll collect</label><label><input type="radio" name="how" value="deliver"${v.how === 'deliver' ? ' checked' : ''}>Deliver</label></div></fieldset>
+      <label id="addr" hidden>Delivery address<textarea name="address" maxlength="250" autocomplete="street-address">${esc(v.address)}</textarea><span class="note" style="font-weight:400">Delivery is not in the estimate. We’ll agree the cost with you before you decide.</span></label>` : ''}
+      <label>Day you’d like them (optional)<input name="day" type="date" min="${s.from > today() ? s.from : today()}" value="${esc(v.day)}"></label>
+      <label>Your name<input name="name" maxlength="80" autocomplete="name" required value="${esc(v.name)}"></label>
+      <label>Mobile number<input name="phone" type="tel" maxlength="30" autocomplete="tel" required value="${esc(v.phone)}"></label>
+      <label>Anything we should know? (optional)<textarea name="note" maxlength="300">${esc(v.note)}</textarea></label>
+      <label class="trap" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="err" role="alert"></p>
+      <button class="btn" type="submit"${s.preview ? ' disabled' : ''}>Reserve</button>
+      <p class="note">Nothing to pay now. We’ll contact you to confirm before anything is final. Your details are only used for this order.</p>
+    </form></div>`;
+  const f = $('form'), num = () => Math.floor(Number(f.pigs.value)) || 0;
+  const show = () => {
+    const n = num(), ok = n > 0 && n <= s.left;
+    $('#sum').textContent = ok ? 'About ' + peso(total(n, s)) : n > s.left ? `Only ${s.left} left` : 'Choose how many';
+    $('#sums').textContent = ok ? `${pigsN(n)} × about ${kg(s.kg)} × ${peso(s.price)}` : '';
+    const a = $('#addr'); if (a) { const d = f.how.value === 'deliver'; a.hidden = !d; f.address.required = d; }
+  };
+  f.addEventListener('input', show); show();
+  f.querySelectorAll('[data-by]').forEach(b => { b.onclick = () => { f.pigs.value = Math.min(s.left, Math.max(1, num() + Number(b.dataset.by))); show(); }; });
+  f.onsubmit = async ev => {
+    ev.preventDefault();
+    const b = f.querySelector('.btn'), err = f.querySelector('.err'), x = Object.fromEntries(new FormData(f));
+    if (b.disabled) return;
+    b.disabled = true; b.textContent = 'One moment…'; err.textContent = '';
+    try { done(await api('order', Object.assign(x, { id, price: s.price, kg: s.kg })), s, x); }
+    catch (e) {
+      if (e.code === 'closed') return closed();
+      if (e.code === 'changed') { try { const n = await api('shop'); if (!n.open) return closed(); if (!n.left) return soldOut(n); open(n, x); $('.err').textContent = e.message; $('.err').scrollIntoView({ block: 'center' }); return; } catch (e2) {} }
+      err.textContent = e.message; b.disabled = false; b.textContent = 'Reserve'; err.scrollIntoView({ block: 'center' });
+    }
+  };
+}
+function done(o, s, x) {
+  mid(`<h1>Thank you, ${esc(x.name.trim())}</h1><p>Your request is in, and we’ve put ${o.pigs === 1 ? 'the pig' : 'the pigs'} aside for you. Keep this order number:</p><p class="ref">${esc(o.ref)}</p>
+    <dl class="facts" style="margin:0"><div><dt>Pigs</dt><dd>${o.pigs}</dd></div><div><dt>Price per kilo</dt><dd>${peso(o.price)}</dd></div><div><dt>Estimated price</dt><dd>About ${peso(total(o.pigs, o))}</dd></div><div><dt>${o.how === 'deliver' ? 'Delivery to' : 'Collect from'}</dt><dd>${esc(o.how === 'deliver' ? x.address : s.place)}</dd></div></dl>
+    <p><b>What happens next:</b> we’ll contact you on ${esc(x.phone)} to confirm${o.how === 'deliver' ? ' the day and the delivery cost' : ' the day'}. The actual weight is confirmed on ${o.how === 'deliver' ? 'delivery' : 'collection'}, which decides the final price, and you pay then.</p>${call(s)}`);
+  scrollTo(0, 0); const h = $('h1'); h.tabIndex = -1; h.focus();
+}
+(async () => {
+  try {
+    const s = await api('shop', token);
+    $('#look').hidden = !s.preview;
+    if (!s.open && !s.preview) closed(); else if (!s.left && !s.preview) soldOut(s); else open(s);
+  } catch (e) { mid(`<h1>Sorry, something went wrong</h1><p>${esc(e.message)}</p>`); }
+})();
+</script>
+</body>
+</html>

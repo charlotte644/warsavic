@@ -31,6 +31,8 @@ button{cursor:pointer}
 .btn:hover{background:var(--hide)}
 .btn.line{background:transparent;color:var(--ink)}
 .btn.line:hover{background:#efe3c6}
+a{color:inherit;text-underline-offset:4px}
+a.btn{display:inline-flex;align-items:center}
 .btn[disabled]{opacity:.6;cursor:wait}
 .link{border:0;background:none;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 label{display:block;font-weight:600}
@@ -218,7 +220,7 @@ async function api(fn, ...args) {
   if (out.code === 'newpass') { newPassDoor(); }
   throw new Error(out.error);
 }
-function take(r) { S.me = r.me; S.entries = r.entries; S.sums = r.sums; }
+function take(r) { S.me = r.me; S.entries = r.entries; S.sums = r.sums; S.buyers = r.buyers; }
 function signedOut() { store.set('warsavic', ''); Object.assign(S, FRESH); if ($('#dlg').open) $('#dlg').close(); showDoor(); }
 let toastT;
 function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { el.hidden = true; }, 3500); }
@@ -366,6 +368,7 @@ function home() {
     ? [['Cash you should have', peso(f.ninang), f.onway ? peso(f.onway) + ' still to come' : ''], ['Pigs on the farm', alive()], owed()]
     : [['Farm fund', peso(f.farm)], ['Ninang’s cash', peso(f.ninang), [f.onway && peso(f.onway) + ' on its way', f.tocome && peso(f.tocome) + ' still to come'].filter(Boolean).join('<br>')], ['Pigs on the farm', alive()], owed()];
   return `<h1>Hello, ${S.me.name}</h1><p class="note">${ROLE[S.me.role]}</p>${boxes(top)}
+  ${newOrders() ? `<p style="margin:-14px 0 30px"><button type="button" class="btn" data-tab="buyers">${newOrders()} new ${newOrders() === 1 ? 'order' : 'orders'} from buyers</button></p>` : ''}
   ${todo.length ? `<section><h2>${ground() ? 'Money still to come' : `To check (${todo.length})`}</h2>${ground() ? '<p class="note">Tap It arrived when you have the money, even if only part of it came.</p>' : '<p class="note">Entries from Ninang. Tap Checked if it looks right, or Change to correct it.</p>'}<ul class="list">${(S.all || ground() ? todo : todo.slice(0, 3)).map(e => row(e, true)).join('')}</ul>${!S.all && !ground() && todo.length > 3 ? `<button type="button" class="link" id="all">Show all ${todo.length}</button>` : ''}</section>`
     : !ground() && S.entries.length ? `<p class="note" style="margin-bottom:34px">Nothing to check. ${waiting ? 'Ninang still has money to confirm.' : 'Everything is up to date.'}</p>` : ''}
   ${ADDS[S.me.role].map(([h, l]) => `<section class="tight"><h2>${h}</h2><div class="adds">${l.map((k, i) => `<button type="button" class="btn${i < 2 ? '' : ' line'}" data-add="${k}">${lab(k, 'add')}</button>`).join('')}</div></section>`).join('')}`;
@@ -403,19 +406,73 @@ function peopleTab() {
   <ul class="people">${(S.people || []).map(p => `<li><span><b>${p.name}</b><span class="note" style="display:block;margin:0">${does[p.id][0]}. ${does[p.id][1]}<br>${p.ready ? 'Own password chosen.' : 'Has not chosen their own password yet.'}</span></span>${p.id === 'owners' ? '' : `<button type="button" class="btn line" data-reset="${p.id}">New set-up code</button>`}</li>`).join('') || '<li>Loading…</li>'}
   <li><span><b>${esc(S.sums.care.name) || 'Caretaker'}</b><span class="note" style="display:block;margin:0">Looks after the pigs. Gets 50% of the net profit of every sale. Has no login.</span></span><button type="button" class="btn line" id="care">${S.sums.care.name ? 'Change name' : 'Add name'}</button></li></ul>`;
 }
-const PAGES = { home: ['Home', home], money: ['Money', money], pigs: ['Pigs and sales', pigs], accounts: ['Accounts', accounts], people: ['People', peopleTab] };
+/* ---------- buyers ---------- */
+const LINK = location.origin + (LOCAL ? '/site/buy.html' : '/buy');
+const live = o => o.status === 'new' || o.status === 'confirmed';
+const newOrders = () => S.buyers.orders.filter(o => o.status === 'new').length;
+const about = o => 'about ' + peso(r2(o.pigs * o.kg * o.price));
+function orderRow(o) {
+  const t = `${esc(o.ref)}: ${pigsN(o.pigs)} for ${esc(o.name)}`, sale = o.sale && S.entries.find(e => e.id === o.sale);
+  const l = [`<a href="tel:${esc(o.phone.replace(/[^\d+]/g, ''))}">${esc(o.phone)}</a>`, o.how === 'deliver' ? 'Deliver to ' + esc(o.address) : 'Will collect', o.day && 'Would like ' + day(o.day, FULL), `${peso(o.price)} per kilo, ${about(o)}`, o.note && esc(o.note),
+    sale && `Final: ${kg(sum(sale.weights.split(', ').map(Number), x => x))}, ${peso(sale.amount)}`, o.handledName && `${{ confirmed: 'Confirmed', cancelled: 'Cancelled', done: 'Finished' }[o.status] || 'Updated'} by ${o.handledName}`].filter(Boolean).join(' · ');
+  return `<li><span class="d">${day(o.created.slice(0, 10), { day: 'numeric', month: 'short' })}</span><span class="w">${t}<span class="m">${l}</span>${o.status === 'new' ? '<span class="tag">New: contact them to confirm</span>' : ''}</span>
+    <span class="a">${live(o) ? `${o.status === 'new' ? `<button type="button" class="btn small" data-order="confirmed" data-id="${esc(o.id)}" aria-label="Confirmed: ${t}">Confirmed</button>` : `<button type="button" class="btn small" data-order="done" data-id="${esc(o.id)}" aria-label="Weigh and finish: ${t}">Weigh and finish</button>`}<button type="button" class="link" data-order="cancelled" data-id="${esc(o.id)}" aria-label="Cancel ${t}">Cancel</button>` : ''}</span></li>`;
+}
+function buyers() {
+  const b = S.buyers, s = b.shop, now = b.orders.filter(live).sort((x, y) => (x.status === 'new' ? 0 : 1) - (y.status === 'new' ? 0 : 1) || x.created.localeCompare(y.created)), old = b.orders.filter(o => !live(o)).reverse(), res = sum(now, o => o.pigs);
+  const state = !s.open ? 'Closed. Buyers see “no pigs for sale just now”.' : b.left ? 'Open. Buyers can reserve pigs now.' : 'Open, but every pig is reserved, so buyers can’t order.';
+  return `<div class="head"><h1>Buyers</h1>${owner() && s.price ? `<button type="button" class="btn${s.open ? ' line' : ''}" id="open">${s.open ? 'Close to buyers' : 'Open to buyers'}</button>` : ''}</div>
+  <p class="note"><b>${state}</b></p>
+  ${res > b.alive ? `<p class="err" style="margin-top:10px">${pigsN(res)} reserved, but only ${b.alive} on the farm. Please contact a buyer.</p>` : ''}
+  ${boxes([['Price per kilo', s.price ? peso(s.price) : 'Not set'], ['Estimated weight each', s.kg ? kg(s.kg) : 'Not set'], ['Reserved', res], ['Still for sale', b.left, s.hold ? s.hold + ' kept back' : '']])}
+  ${owner() ? `<div class="acts" style="margin:-14px 0 34px"><button type="button" class="btn line" id="shop" style="flex:none">${s.price ? 'Change price and details' : 'Set price and details'}</button>${s.price ? `<a class="btn line" href="${LINK}?look" target="_blank" rel="noopener" style="text-decoration:none">See the buyers’ page</a>` : ''}<button type="button" class="btn line" id="copy">Copy buyers’ link</button></div>` : `<div class="acts" style="margin:-14px 0 34px"><button type="button" class="btn line" id="copy" style="flex:none">Copy buyers’ link</button></div>`}
+  <section><h2>Orders to deal with</h2>${now.length ? `<p class="note">Contact the buyer, then tap Confirmed. On the day, tap Weigh and finish, and the final price is worked out for you.</p><ul class="list">${now.map(orderRow).join('')}</ul>` : '<p class="empty">No orders waiting.</p>'}</section>
+  ${old.length ? `<section><h2>Finished and cancelled</h2><ul class="list">${old.map(orderRow).join('')}</ul></section>` : ''}`;
+}
+function shopForm() {
+  const s = S.buyers.shop;
+  show(`<h2 id="dlgT">What buyers see</h2><form>
+    <div class="two"><label>Price per kilo (₱)<input name="price" inputmode="decimal" required value="${s.price || ''}"></label><label>Estimated weight of each pig (kg)<input name="kg" inputmode="decimal" required value="${s.kg || ''}"></label></div>
+    <p class="note" id="each"></p>
+    <div class="two"><label>Ready from (optional)<input name="from" type="date" value="${esc(s.from)}"></label><label>Pigs to keep back<input name="hold" inputmode="numeric" pattern="[0-9]*" value="${s.hold || 0}"></label></div>
+    <label>Where do buyers collect from?<input name="place" maxlength="120" required value="${esc(s.place)}"></label>
+    <label>Delivery<select name="delivery">${opt('1', 'Yes, cost agreed with the buyer', s.delivery)}${opt('', 'No, collection only', !s.delivery)}</select></label>
+    <label>Number buyers can call (optional, everyone with the link can see it)<input name="phone" type="tel" maxlength="30" value="${esc(s.phone)}"></label>
+    <label>Message to buyers (optional)<textarea name="note" maxlength="300">${esc(s.note)}</textarea></label>
+    <p class="note">${s.open ? 'The page is open, so changes show straight away. Orders already made keep their old price per kilo.' : 'Saving doesn’t open the page. You do that with Open to buyers.'}</p>
+    <p class="err" role="alert"></p><div class="acts"><button class="btn" type="submit">Save</button><button type="button" class="btn line" data-close>Cancel</button></div></form>`);
+  const f = dlg.querySelector('form'), n = x => Number(x.replace(/[₱,\s]/g, ''));
+  const each = () => { const t = n(f.price.value) * n(f.kg.value); $('#each').textContent = t > 0 ? `About ${peso(r2(t))} for one pig.` : ''; };
+  f.oninput = each; each();
+  onSend(f, async x => { take(await api('setShop', S.token, Object.assign(x, { price: n(x.price), kg: n(x.kg), hold: Number(x.hold || 0), delivery: !!x.delivery }))); dlg.close(); draw(); toast('Saved'); });
+}
+async function buyerClick(b) {
+  const o = b.dataset.id && S.buyers.orders.find(x => x.id === b.dataset.id), s = S.buyers.shop;
+  if (b.id === 'shop') return shopForm();
+  if (b.id === 'copy') { try { await navigator.clipboard.writeText(LINK); toast('Link copied'); } catch (e) { toast(LINK); } return; }
+  if (b.id === 'open') return s.open
+    ? ask('Close to buyers?', 'Nobody new can order. Orders already made stay here.', 'Close it', async () => { take(await api('openShop', S.token, false)); draw(); toast('Closed to buyers'); })
+    : ask('Open to buyers?', `Anyone with the link can reserve pigs at ${peso(s.price)} per kilo, about ${kg(s.kg)} each. ${pigsN(S.buyers.left)} for sale.`, 'Open it', async () => { take(await api('openShop', S.token, true)); draw(); toast('Open to buyers'); });
+  if (b.dataset.order === 'done') return entryForm('sale', null, o);
+  if (b.dataset.order === 'cancelled') return ask(`Cancel ${esc(o.ref)}?`, `${pigsN(o.pigs)} for ${esc(o.name)} will be free for someone else. Please tell the buyer yourself.`, 'Cancel the order', async () => { take(await api('orderStatus', S.token, o.id, 'cancelled')); draw(); toast('Order cancelled'); });
+  b.disabled = true; b.textContent = 'One moment…';
+  try { take(await api('orderStatus', S.token, o.id, 'confirmed')); draw(); toast('Marked as confirmed'); } catch (e) { if (S.me) draw(); toast(e.message); }
+}
+const PAGES = { home: ['Home', home], money: ['Money', money], pigs: ['Pigs and sales', pigs], buyers: ['Buyers', buyers], accounts: ['Accounts', accounts], people: ['People', peopleTab] };
 function draw() {
-  const tabs = ['home', 'money', 'pigs'].concat(owner() ? ['accounts', 'people'] : S.me.role === 'manager' ? ['accounts'] : []);
+  const tabs = ['home', 'money', 'pigs', 'buyers'].concat(owner() ? ['accounts', 'people'] : S.me.role === 'manager' ? ['accounts'] : []);
   if (!tabs.includes(S.tab)) S.tab = 'home';
   const nav = $('.tabs'), x = nav ? nav.scrollLeft : 0;
   $('#app').innerHTML = `<header class="top"><div><img src="pig.png" alt=""><b>WARSAVIC</b><button type="button" class="link" id="pass">Password</button><button type="button" class="link" id="bye">Sign out</button></div></header>
-    <main><nav class="tabs">${tabs.map(k => `<button type="button" data-tab="${k}"${k === S.tab ? ' aria-current="page"' : ''}>${PAGES[k][0]}</button>`).join('')}</nav>${PAGES[S.tab][1]()}</main>`;
-  $('.tabs').scrollLeft = x;
+    <main><nav class="tabs">${tabs.map(k => `<button type="button" data-tab="${k}"${k === S.tab ? ' aria-current="page"' : ''}>${PAGES[k][0]}${k === 'buyers' && newOrders() ? ` (${newOrders()} new)` : ''}</button>`).join('')}</nav>${PAGES[S.tab][1]()}</main>`;
+  const bar = $('.tabs'), on = bar.querySelector('[aria-current]'), at = on.offsetLeft - bar.offsetLeft;
+  bar.scrollLeft = at < x ? at : Math.max(x, at + on.offsetWidth - bar.clientWidth);
 }
 $('#app').addEventListener('change', e => { if (e.target.id === 'period') { S.period = e.target.value; draw(); $('#period').focus(); } });
 $('#app').addEventListener('click', async ev => {
   const b = ev.target.closest('button'); if (!b) return;
   const d = b.dataset;
+  if (d.order || ['shop', 'copy', 'open'].includes(b.id)) return buyerClick(b);
   if (d.add) return entryForm(d.add);
   if (d.edit) { const e = S.entries.find(x => x.id === d.edit); return entryForm(e.kind, e); }
   if (d.check && ground()) return arrivedForm(S.entries.find(x => x.id === d.check));
@@ -426,7 +483,7 @@ $('#app').addEventListener('click', async ev => {
     return;
   }
   if (d.tab) {
-    S.tab = d.tab; S.code = null; S.all = false; draw(); $(`[data-tab=${d.tab}]`).focus();
+    S.tab = d.tab; S.code = null; S.all = false; draw(); $(`.tabs [data-tab=${d.tab}]`).focus();
     if (d.tab === 'people') { try { S.people = await api('people', S.token); if (S.tab === 'people') draw(); } catch (e) { toast(e.message); } }
     return;
   }
@@ -454,8 +511,9 @@ function ask(head, text, yes, work) {
   onSend(dlg.querySelector('form'), async () => { await work(); dlg.close(); });
 }
 const opt = (v, t, on) => `<option value="${esc(v)}"${on ? ' selected' : ''}>${t}</option>`;
-function entryForm(kind, e) {
-  const k = K[kind], old = !!e, v = e || { date: today(), amount: '', what: '', pigs: '', party: '', note: '', group: '', fund: '' };
+// o: the buyer's order this sale finishes, if there is one.
+function entryForm(kind, e, o) {
+  const k = K[kind], old = !!e, v = e || { date: today(), amount: '', what: '', pigs: o ? o.pigs : '', party: o ? o.name : '', note: '', group: '', fund: '' };
   const id = old ? e.id : Array.from(crypto.getRandomValues(new Uint8Array(10)), x => x.toString(16).padStart(2, '0')).join('');
   if ((kind === 'sale' || kind === 'died') && !old && !alive()) return show(`<h2 id="dlgT">${k.title}</h2><p>There are no pigs on the farm in the book yet. Add them under Pigs bought first.</p><div class="acts" style="margin-top:18px"><button type="button" class="btn" data-close>OK</button></div>`);
   const other = k.list && v.what && !k.list.includes(v.what), f = [];
@@ -476,6 +534,7 @@ function entryForm(kind, e) {
     expense: 'This comes off before the caretaker’s 50%, unless it’s for pens, building or equipment.' + (alive() || !S.sums.batches.length ? '' : ' There are no pigs on the farm now, so it counts towards the next batch. If it was for the last batch, use the date those pigs were sold.'),
     sale: 'The caretaker’s 50% of the net profit is worked out for you after you save.', share: S.sums.care.owed > 0 ? `${Care()} is owed ${peso(S.sums.care.owed)}.` : `Nothing is owed to ${care()} at the moment.`,
     transfer: ground() ? 'Only add this if it isn’t already on your Home page to confirm.' : 'Ninang will be asked to confirm when it arrives.' };
+  if (o) tips.sale = `Order ${esc(o.ref)} at ${peso(o.price)} per kilo. The estimate was ${about(o)}. Type the actual weights and the total fills in. Add any delivery money on top.`;
   if (tips[kind]) f.push(`<p class="note">${tips[kind]}</p>`);
   show(`<h2 id="dlgT">${old ? 'Change: ' : ''}${lab(kind, 'title')}</h2><form>${f.join('')}<p class="err" role="alert"></p>
     <div class="acts"><button class="btn" type="submit">Save</button><button type="button" class="btn line" data-close>Cancel</button>${old ? '<button type="button" class="btn line" id="rem">Remove</button>' : ''}</div></form>`);
@@ -486,14 +545,16 @@ function entryForm(kind, e) {
     // One weight box per pig. What has been typed stays put when the number changes.
     const typed = v.weights ? v.weights.split(', ') : [], box = $('#kilos');
     const total = () => { const w = typed.slice(0, box.querySelectorAll('input').length).map(Number).filter(x => x > 0), t = sum(w, x => x), a = Number(form.amount.value.replace(/[₱,\s]/g, '')); $('#kgsum').textContent = t ? `Total ${kg(t)}${a > 0 && w.length === box.querySelectorAll('input').length ? `, ${peso(r2(a / t))} per kilo` : ''}` : ''; };
+    // For a buyer's order the total follows the actual weights, until someone types their own.
+    let own = false; const fill = () => { if (!o || own) return; const w = form.weights().map(Number).filter(x => x > 0); form.amount.value = w.length ? r2(sum(w, x => x) * o.price) : ''; };
     const boxes = () => {
       const n = Math.min(100, Math.floor(Number(form.pigs.value)) || 0); box.hidden = n < 1;
       box.innerHTML = `<legend>Weight of each pig in kilos</legend><div class="kilos">${Array.from({ length: n }, (_, i) => `<label>Pig ${i + 1}<input inputmode="decimal" required data-i="${i}" value="${esc(typed[i] || '')}"></label>`).join('')}</div><p id="kgsum" class="note"></p>`;
-      total();
+      fill(); total();
     };
-    box.oninput = e => { typed[e.target.dataset.i] = e.target.value.trim().replace(',', '.'); total(); };
-    form.pigs.oninput = boxes; form.amount.oninput = total; boxes();
     form.weights = () => typed.slice(0, box.querySelectorAll('input').length);
+    box.oninput = e => { typed[e.target.dataset.i] = e.target.value.trim().replace(',', '.'); fill(); total(); };
+    form.pigs.oninput = boxes; form.amount.oninput = () => { own = !!form.amount.value.trim(); total(); }; boxes();
   }
   let sure = '';
   onSend(form, async (x, b) => {
@@ -502,7 +563,7 @@ function entryForm(kind, e) {
     const near = q => Math.abs(new Date(q.date) - new Date(x.date)) < 7 * 864e5, key = amount + x.date;
     const twin = !old && sure !== key && ['transfer', 'back', 'share', 'sale'].includes(kind) && S.entries.find(q => q.kind === kind && q.amount === amount && near(q));
     if (twin) { sure = key; b.textContent = 'Save anyway'; throw new Error(`${twin.byName} already added ${peso(amount)} on ${day(twin.date, FULL)}. If this is the same money, tap Cancel. If it’s different, tap Save anyway.`); }
-    take(await api('save', S.token, { id, kind, date: x.date, amount, what: x.pick && x.pick !== 'other' ? x.pick : x.other || '', pigs: x.pigs || '', weights: kind === 'sale' ? form.weights() : '', fund: x.fund || '', party: x.party || '', via: x.via || '', note: x.note }));
+    take(await api('save', S.token, { id, kind, date: x.date, amount, what: x.pick && x.pick !== 'other' ? x.pick : x.other || '', pigs: x.pigs || '', weights: kind === 'sale' ? form.weights() : '', fund: x.fund || '', party: x.party || '', via: x.via || '', note: x.note, order: o ? o.id : '' }));
     S.period = 'all'; dlg.close(); draw();
     const s = kind === 'sale' && S.sums.sales.find(q => q.id === id);
     toast(s ? `Saved. ${Care()}’s share: ${peso(s.share)}`.replace(/&#39;/g, '’') : old ? 'Changes saved' : 'Saved');
